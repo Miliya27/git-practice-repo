@@ -45,23 +45,24 @@ Automatic merge failed; fix conflicts and then commit the result.
 **Screenshot below shows this problem state (conflict + `git status` confirming it):**
 
 ![merge conflict](./screenshots/scenario1.png)
+
 ![git status](./screenshots/scenario-1_2.png)
 
 ### How I resolved it
-I opened `calculator.py` and found Git's conflict markers:
-<<<<<<< HEAD
-def divide(a,b):
-    return a/b
-`======`
-def multiply(a, b):
-    return a * b
-`>>>>>>>` feature-multiply
+I opened `calculator.py` and found Git's conflict markers:  
+<<<<<<< HEAD  
+def divide(a,b):  
+    return a/b  
+`======`  
+def multiply(a, b):  
+    return a *   
+`>>>>>>>` feature-multiply  
 
 I manually edited the file to keep **both** functions (since both were
 genuinely wanted), removed the `<<<<<<<`, `=======`, `>>>>>>>` marker lines,
 and then:
 
-git add calculator.py
+git add calculator.py  
 git commit -m "Merge feature-multiply into main: resolve conflict, keep both divide and multiply"
 
 This created a merge commit with two parents — one from `main`'s divide
@@ -90,19 +91,19 @@ same time. Using `git add .` staged everything in the directory at once,
 including the file I didn't mean to commit, and I committed both together
 without noticing.
 
-echo "temp notes, delete later" > debug_notes.txt
-git add .
-git commit -m "utils: add cube function"
+echo "temp notes, delete later" > debug_notes.txt  
+git add .  
+git commit -m "utils: add cube function"  
 
 
 Checking the commit afterward:
 
-git show --stat HEAD
+git show --stat   
 
 revealed:
 
-debug_notes.txt | Bin 0 -> 54 bytes
-utils.py | 5 ++++-
+debug_notes.txt | Bin 0 -> 54 bytes  
+utils.py | 5 ++++-  
 
 confirming `debug_notes.txt` had been committed by mistake.
 
@@ -117,7 +118,7 @@ git reset --soft HEAD~1
 This undid the last commit but kept all the changed files staged exactly as
 they were — nothing was lost, the commit itself just stopped existing.
 
-![git reset](./screenshots/scenario-2_2.png)
+![git reset](./screenshots/scenario2_2.png)
 
 I deleted the junk file for real, added it to `.gitignore` so it can't be
 accidentally staged again, unstaged everything with a plain `git reset` so I
@@ -143,12 +144,12 @@ plain filesystem delete instead of a Git command.
 
 ### How I created it
 
-rm calculator.py
+rm calculator.py  
 git status
 
 This showed:
 
-Changes not staged for commit:
+Changes not staged for commit:  
 deleted: calculator.py
 
 and running `ls` confirmed the file was genuinely gone from the folder —
@@ -161,7 +162,7 @@ the working directory.
 
 ### How I resolved it
 
-git restore calculator.py
+git restore calculator.py  
 
 Afterward, `git status` showed the working tree clean again, and `ls`
 confirmed `calculator.py` was back — identical to how it was in the last
