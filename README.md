@@ -171,7 +171,7 @@ directory back in sync with what was already committed. Nothing about the
 project's history changed, since the file was never actually removed from
 any commit — only from the working directory.
 
-![git restore](./screenshots/Scenario3_2.png)
+![git restore](./screenshots/scenario3_2.png)
 
 ### What the Git commands actually do
 - **`rm <file>`** — a plain operating-system delete. Git notices the file is now missing compared to the last commit, but it doesn't automatically undo anything — it just reports the difference until you tell it what to do.
